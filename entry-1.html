@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entry 1: Simple Java Webserver &amp; Git Workflows — Learning Diary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-title" href="index.html">Koushik's Learning Diary</a>
+        <p class="brand-subtitle">Reflections on Software Engineering &amp; Practice</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Diary entry menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="entry-1.html" aria-current="page">Entry 1</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="entry-article" aria-labelledby="entry-title">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> / <span aria-current="page">Entry 1</span>
+      </nav>
+
+      <header class="entry-header">
+        <p class="eyebrow">Teaching Block 1</p>
+        <h1 id="entry-title">Simple Java Webserver &amp; Git Workflows</h1>
+        <p class="entry-intro">
+          Building HTTP endpoints in plain Java (JDK 17+), running tests from the terminal, and
+          working together using GitLab branches and merge requests.
+        </p>
+        <div class="entry-meta-bar">
+          <span><strong>Course:</strong> Software Engineering — Course 4</span>
+          <span><strong>Assignment:</strong> Simple Webserver &amp; GitLab CI</span>
+        </div>
+      </header>
+
+      <div class="reflection-sections">
+        <section class="reflection-card" aria-labelledby="learned-heading">
+          <h2 id="learned-heading">1. What I Learned During the Teaching Block</h2>
+          <ul>
+            <li>
+              <strong>HTTP basics:</strong> I learned how a webserver listens on
+              <code>localhost:8080</code>, sends requests to the right endpoint, and handles
+              <code>GET</code> (returning data) and <code>POST</code> (reading, logging, and
+              echoing back the request body).
+            </li>
+            <li>
+              <strong>Running Java from the terminal:</strong> I learned how to compile and run
+              Java files without an IDE using <code>javac -d out</code> and
+              <code>java -cp out</code>.
+            </li>
+            <li>
+              <strong>Status codes and testing:</strong> I learned when to return
+              <code>200 OK</code> or <code>405 Method Not Allowed</code>, and how to run local
+              tests in <code>EndpointTest.java</code> just like the GitLab CI pipeline does.
+            </li>
+            <li>
+              <strong>Git teamwork:</strong> I learned how to work on a feature branch
+              (<code>feat/endpoint-&lt;name&gt;</code>), open a merge request, review a
+              teammate's code, and fix merge conflicts using <code>git merge</code> or
+              <code>git rebase</code> with <code>--force-with-lease</code>.
+            </li>
+          </ul>
+        </section>
+
+        <section class="reflection-card reflection-card--liked" aria-labelledby="liked-heading">
+          <h2 id="liked-heading">2. What I Liked During the Teaching Block</h2>
+          <ul>
+            <li>
+              <strong>Plain Java without frameworks:</strong> Writing the server in plain Java
+              (JDK 17+) without Spring Boot made it easy to see how requests and responses actually
+              work.
+            </li>
+            <li>
+              <strong>Helpful examples and tests:</strong> Having a working example
+              (<code>/hello</code> and
+              <a href="https://git.inso.ac.at/rit/software-engineering/courses/course-4/2026-2027/assignment-1-simple-webserver/-/blob/master/src/main/java/server/HelloHandler.java?ref_type=heads"><code>HelloHandler.java</code></a>)
+              plus <code>EndpointTest.java</code> made it easy to test my code locally before
+              pushing to GitLab.
+            </li>
+            <li>
+              <strong>Clear Git conflict guide:</strong> The diagrams and side-by-side comparison of
+              <code>merge</code> and <code>rebase</code> made fixing conflicts in shared files
+              (<code>Main.java</code> and <code>EndpointTest.java</code>) much easier to understand.
+            </li>
+          </ul>
+        </section>
+
+        <section class="reflection-card reflection-card--disliked" aria-labelledby="disliked-heading">
+          <h2 id="disliked-heading">3. What I Did Not Like During the Teaching Block</h2>
+          <ul>
+            <li>
+              <strong>Stopping the server to run tests:</strong> I had to manually stop the running
+              server every time I wanted to run <code>EndpointTest.java</code> because both used
+              port <code>8080</code>.
+            </li>
+            <li>
+              <strong>Constant conflicts in shared files:</strong> Since everyone edits
+              <code>Main.java</code> and <code>EndpointTest.java</code>, merging multiple student
+              branches into <code>master</code> almost always caused merge conflicts.
+            </li>
+          </ul>
+        </section>
+
+        <section class="reflection-card reflection-card--problems" aria-labelledby="problems-heading">
+          <h2 id="problems-heading">4. What Problems I Had During the Teaching Block</h2>
+          <ul>
+            <li>
+              <strong>Port 8080 already in use:</strong> Running <code>EndpointTest</code> while
+              the server was still open in another terminal failed because port <code>8080</code>
+              was already taken.
+            </li>
+            <li>
+              <strong>Merge conflicts when updating my branch:</strong> After classmates merged
+              their work into <code>master</code>, I had to resolve conflict markers
+              (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>,
+              <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) in <code>Main.java</code> and
+              <code>EndpointTest.java</code> carefully so I would not erase anyone else's endpoints
+              or tests.
+            </li>
+          </ul>
+        </section>
+
+        <section class="reflection-card reflection-card--improve" aria-labelledby="improve-heading">
+          <h2 id="improve-heading">5. What I Would Improve or Change During the Teaching Block</h2>
+          <ul>
+            <li>
+              <strong>Use a different port for tests:</strong> Run <code>EndpointTest.java</code> on
+              another port (such as <code>8081</code>) or a random free port so tests can run without
+              shutting down the server on <code>8080</code>.
+            </li>
+            <li>
+              <strong>Clean up the README commands:</strong> Fix the typos in
+              <code>README.md</code> (remove spaces like <code>* .java</code> and fix
+              <code>main.java.main.java.server</code>) so the commands work on the first try.
+            </li>
+            <li>
+              <strong>Add a quick troubleshooting sheet:</strong> Include a short guide on checking
+              or stopping whatever is using port <code>8080</code>, and clearly state what
+              <code>405</code> response text the pipeline expects.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="entry-pagination" aria-label="Entry navigation">
+        <span class="pagination-placeholder">Start of diary</span>
+        <a class="pagination-link" href="index.html">Back to Menu</a>
+        <span class="pagination-placeholder">End of diary</span>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Learning Diary · Teaching Block 1</p>
+      <p><a href="index.html">Return to Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

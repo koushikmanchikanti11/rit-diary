@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Diary — Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a class="brand-title" href="index.html">Koushik's Learning Diary</a>
+        <p class="brand-subtitle">Reflections on Software Engineering &amp; Practice</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Diary entry menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="entry-1.html">Entry 1</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">Academic Reflection Log</p>
+      <h1 id="hero-heading">My Learning Diary</h1>
+      <p class="hero-lead">
+        This diary documents what I learned, liked, disliked, struggled with, and would improve
+        during the teaching block.
+      </p>
+      <ul class="diary-meta-list">
+        <li><strong>Entries:</strong> 1 Teaching Block</li>
+        <li><strong>Focus:</strong> Simple Java Webserver, Testing &amp; Git Workflows</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="entries-heading">
+      <div class="section-header">
+        <h2 id="entries-heading">Diary Entries Menu</h2>
+      </div>
+
+      <ol class="entries-grid">
+        <li class="entry-card">
+          <div class="entry-card-top">
+            <span class="entry-badge">Teaching Block 1</span>
+            <h3><a href="entry-1.html">Simple Java Webserver &amp; Git Workflows</a></h3>
+            <p class="entry-date">Course 4 · Assignment 1: Simple Webserver</p>
+            <p class="entry-summary">
+              Building a plain Java HTTP server, compiling and testing from the terminal with
+              <code>javac</code> and <code>EndpointTest.java</code>, and working together with Git
+              branches and merge requests.
+            </p>
+          </div>
+          <a class="entry-link" href="entry-1.html">Read Entry 1</a>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="criteria-panel" aria-labelledby="structure-heading">
+      <h2 id="structure-heading">Structure of Each Diary Entry</h2>
+      <p>Every entry page follows the same five-part reflection framework:</p>
+      <ul class="criteria-list">
+        <li>What I learned during the teaching block</li>
+        <li>What I liked during the teaching block</li>
+        <li>What I did not like during the teaching block</li>
+        <li>What problems I had during the teaching block</li>
+        <li>What I would improve or change</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Learning Diary</p>
+      <p><a href="entry-1.html">Start reading with Entry 1</a></p>
+    </div>
+  </footer>
+</body>
+</html>
